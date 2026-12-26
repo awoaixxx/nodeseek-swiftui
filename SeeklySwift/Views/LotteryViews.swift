@@ -842,13 +842,8 @@ final class LotteryNotifyStore: ObservableObject {
     }
 
     func totalUnmutedUnread(settings: AppSettings) -> Int {
-        var total = 0
-        for kind in [LotteryNotificationKind.discovered, .participated, .won] {
-            if !settings.isThreadMuted(kind.muteKey) {
-                total += unreadCount(for: kind)
-            }
-        }
-        return total
+        guard !settings.isThreadMuted(LotteryNotificationKind.won.muteKey) else { return 0 }
+        return unreadCount(for: .won)
     }
 
     func markRead(id: String) {
@@ -966,7 +961,7 @@ final class LotteryNotifyStore: ObservableObject {
             startFloor: info.startFloor,
             removeDuplicates: info.removeDuplicates,
             createdAt: Date(),
-            unread: true,
+            unread: false,
             winnerRank: nil,
             winnerFloor: nil,
             notifiedDrawn: alreadyDrawn,
@@ -974,7 +969,6 @@ final class LotteryNotifyStore: ObservableObject {
         )
         items.insert(item, at: 0)
         trimAndSave()
-        NotificationCenter.default.post(name: .nsUnreadDidChange, object: nil)
     }
 
     /// 核对中奖名单：如当前用户中奖，直接添加「中奖通知」并推送本地消息。
@@ -983,20 +977,11 @@ final class LotteryNotifyStore: ObservableObject {
         let resolvedTitle = postTitle.isEmpty ? (items.first { $0.postID == info.postID }?.postTitle ?? "抽奖帖 #\(info.postID)") : postTitle
         let prize = prizeSummary(from: info, fallbackTitle: resolvedTitle)
 
-        // 更新已参与记录的开奖状态
-        if let idx = items.firstIndex(where: { $0.id == "part-\(info.postID)" }) {
-            if !items[idx].notifiedDrawn {
-                items[idx].notifiedDrawn = true
-                items[idx].unread = true
-                items[idx].createdAt = Date()
-                save()
-                NotificationCenter.default.post(name: .nsUnreadDidChange, object: nil)
-                NotifyService.pushIfAllowed(
-                    muteKey: LotteryNotificationKind.participated.muteKey,
-                    title: "抽奖已开奖",
-                    body: resolvedTitle
-                )
-            }
+        // 仅静默更新已参与记录状态（不再发送开奖通知）
+        if let idx = items.firstIndex(where: { $0.id == "part-\(info.postID)" }),
+           !items[idx].notifiedDrawn {
+            items[idx].notifiedDrawn = true
+            save()
         }
 
         guard let user = currentUser else { return }
@@ -1124,7 +1109,12 @@ final class LotteryNotifyStore: ObservableObject {
     private func load() {
         if let data = UserDefaults.standard.data(forKey: storageKey),
            let decoded = try? JSONDecoder().decode([LotteryNotificationItem].self, from: data) {
-            items = decoded
+            items = decoded.compactMap { item in
+                if item.kind == .discovered { return nil }
+                var copy = item
+                if copy.kind == .participated { copy.unread = false }
+                return copy
+            }
         }
         if let ids = UserDefaults.standard.array(forKey: scannedKey) as? [Int] {
             scannedPostIDs = Set(ids)

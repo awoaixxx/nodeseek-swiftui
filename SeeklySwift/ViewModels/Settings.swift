@@ -852,9 +852,6 @@ enum NotifyService {
         }
         if s.notifyLottery, !Task.isCancelled {
             await LotteryNotifyStore.shared.checkDueLotteries(currentUser: SessionStore.shared.currentUser)
-            if let posts = try? await PostRepository().list(category: .all, sort: .newPost, page: 1) {
-                await LotteryNotifyStore.shared.scanRecentPosts(posts)
-            }
         }
     }
     @MainActor static func pushIfAllowed(muteKey: String, title: String, body: String) {

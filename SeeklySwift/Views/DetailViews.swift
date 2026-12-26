@@ -1097,13 +1097,6 @@ struct PostDetailView: View {
                 LotteryCard(info: lottery,
                             postTitle: resolvedTitle,
                             onMention: { target = .mention(uid: $0, name: $1) })
-                    .onAppear {
-                        LotteryNotifyStore.shared.recordDiscovery(
-                            info: lottery,
-                            postTitle: resolvedTitle,
-                            notifyLocal: false
-                        )
-                    }
             }
             if settings.showSignature, let sig = d.signature, !sig.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {

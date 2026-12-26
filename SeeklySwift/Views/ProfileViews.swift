@@ -2099,7 +2099,7 @@ struct NotifySettingsView: View {
             Section {
                 Toggle("收件箱提醒", isOn: $settings.notifyInbox)
                 Toggle("关键词提醒", isOn: $settings.notifyKeyword)
-                Toggle("抽奖与开奖提醒", isOn: $settings.notifyLottery)
+                Toggle("中奖提醒", isOn: $settings.notifyLottery)
                 if settings.notifyKeyword {
                     TextField("关键词，逗号分隔", text: $settings.keywordsText)
                 }

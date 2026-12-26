@@ -172,9 +172,6 @@ final class HomeViewModel: ObservableObject {
                 if !bgBatch.isEmpty {
                     Task { await ImageLoader.shared.prefetchAvatars(bgBatch) }
                 }
-                if reset && !silent && !list.isEmpty {
-                    Task { await LotteryNotifyStore.shared.scanRecentPosts(list) }
-                }
                 return true
             } catch {
                 guard self.generation == gen,

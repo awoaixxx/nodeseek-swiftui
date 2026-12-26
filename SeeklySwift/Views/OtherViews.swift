@@ -958,22 +958,11 @@ struct MessagesView: View {
         .padding(.vertical, 64)
     }
 
-    // MARK: 抽奖 / 开奖 / 中奖通知行
+    // MARK: 中奖通知行（已移除抽奖通知与开奖通知，仅保留中奖通知）
     @ViewBuilder
     private var lotteryNotificationRows: some View {
-        let showKinds: [LotteryNotificationKind] = [
-            .won, .participated, .discovered
-        ].filter { kind in
-            if kind == .won {
-                return !lotteryStore.items(for: .won).isEmpty
-            }
-            if kind == .participated {
-                return !lotteryStore.items(for: .participated).isEmpty
-            }
-            return settings.notifyLottery || !lotteryStore.items(for: .discovered).isEmpty
-        }
-        ForEach(showKinds, id: \.rawValue) { kind in
-            lotteryThreadRow(kind)
+        if !lotteryStore.items(for: .won).isEmpty {
+            lotteryThreadRow(.won)
             Divider().padding(.leading, 74)
         }
     }
