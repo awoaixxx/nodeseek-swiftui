@@ -1,0 +1,455 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project SeeklySwift.xcodeproj -scheme SeeklySwift -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    SDKROOT = iphoneos18.5
+
+Resolve Package Graph
+
+Fetching from https://github.com/scinfu/SwiftSoup
+
+Creating working copy of package ‘SwiftSoup’
+
+Checking out 2.15.1 of package ‘SwiftSoup’
+
+
+Resolved source packages:
+  SwiftSoup: https://github.com/scinfu/SwiftSoup @ 2.15.1
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'SeeklySwift' in project 'SeeklySwift'
+        ➜ Explicit dependency on target 'SwiftSoup' in project 'SwiftSoup'
+    Target 'SwiftSoup' in project 'SwiftSoup'
+        ➜ Explicit dependency on target 'SwiftSoup' in project 'SwiftSoup'
+    Target 'SwiftSoup' in project 'SwiftSoup' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/Ns--/Ns--/SeeklySwift/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 5f4a5fff1facc54f037e391b83fe78af
+Build description path: /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/XCBuildData/5f4a5fff1facc54f037e391b83fe78af.xcbuilddata
+CreateBuildDirectory /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex
+    cd /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/Ns--/Ns--/build/Build/Products
+    cd /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Ns--/Ns--/build/Build/Products
+
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/work/Ns--/Ns--/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+    cd /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/work/Ns--/Ns--/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift-c4a2b7c2dfb3cb807886a10fefefe0c4-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift-c4a2b7c2dfb3cb807886a10fefefe0c4-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos
+    cd /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/PackageFrameworks
+    cd /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/PackageFrameworks
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/SwiftSoup.modulemap (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/SwiftSoup.modulemap
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/SwiftSoup.DependencyStaticMetadataFileList (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/SwiftSoup.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/SwiftSoup.DependencyMetadataFileList (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/SwiftSoup.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup_const_extract_protocols.json (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.SwiftFileList (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.SwiftConstValuesFileList (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.LinkFileList (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup-OutputFileMap.json (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup-OutputFileMap.json
+
+Copy /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos/SwiftSoup.modulemap /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/SwiftSoup.modulemap (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/SwiftSoup.modulemap /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift.hmap (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift.DependencyStaticMetadataFileList (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift.DependencyMetadataFileList (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-project-headers.hmap (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-own-target-headers.hmap (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-generated-files.hmap (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-all-target-headers.hmap (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-all-non-framework-target-headers.hmap (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift_const_extract_protocols.json (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.SwiftFileList (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.SwiftConstValuesFileList (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.LinkFileList (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift-OutputFileMap.json (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    write-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift-OutputFileMap.json
+
+MkDir /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    /bin/mkdir -p /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app
+
+SwiftDriver SwiftSoup normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SwiftSoup -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.SwiftFileList -DSWIFT_PACKAGE -DXcode -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios13.0 -g -module-cache-path /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -suppress-warnings -swift-version 6 -I /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/Developer/Library/Frameworks -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Ns--/Ns--/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.swiftmodule -user-module-version 2.15.1 -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex/Session.modulevalidation -package-name swiftsoup -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup_const_extract_protocols.json -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/DerivedSources -Xcc -DSWIFT_PACKAGE -emit-objc-header -emit-objc-header-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup-Swift.h -working-directory /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj -no-emit-module-separately-wmo
+
+SwiftCompile normal arm64 Compiling\ Attribute.swift,\ AttributeMutationTracking.swift,\ Attributes.swift,\ BinarySearch.swift,\ BooleanAttribute.swift,\ ByteSlice.swift,\ CharacterExt.swift,\ CharacterReader.swift,\ Cleaner.swift,\ Collector.swift,\ CombiningEvaluator.swift,\ Comment.swift,\ CssSelector.swift,\ DataNode.swift,\ DebugTrace.swift,\ Document.swift,\ DocumentType.swift,\ Element.swift,\ ElementQuery.swift,\ Elements.swift,\ Entities.swift,\ Evaluator.swift,\ Exception.swift,\ FormElement.swift,\ HtmlTreeBuilder+Foreign.swift,\ HtmlTreeBuilder+Template.swift,\ HtmlTreeBuilder.swift,\ HtmlTreeBuilderState.swift,\ LRUCache.swift,\ Mutex.swift,\ Node.swift,\ NodeTraversor.swift,\ NodeVisitor.swift,\ OrderedSet.swift,\ ParseError.swift,\ ParseErrorList.swift,\ ParseSettings.swift,\ Parser.swift,\ ParsingStrings.swift,\ Pattern.swift,\ Profiler.swift,\ QueryParser.swift,\ QueryParserCache.swift,\ SelectorEvalContext.swift,\ SelectorQueryKey.swift,\ SourceRange.swift,\ StreamReader.swift,\ String.swift,\ StringBuilder.swift,\ StringUtil.swift,\ StructuralEvaluator.swift,\ SwiftSoup.swift,\ Tag.swift,\ TextNode.swift,\ Token.swift,\ TokenQueue.swift,\ Tokeniser.swift,\ TokeniserState.swift,\ TreeBuilder.swift,\ UTF8Arrays.swift,\ UnicodeScalar.swift,\ Validate.swift,\ Whitelist.swift,\ XmlDeclaration.swift,\ XmlTreeBuilder.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Attribute.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/AttributeMutationTracking.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Attributes.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/BinarySearch.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/BooleanAttribute.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/ByteSlice.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/CharacterExt.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/CharacterReader.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Cleaner.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Collector.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/CombiningEvaluator.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Comment.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/CssSelector.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/DataNode.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/DebugTrace.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Document.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/DocumentType.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Element.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/ElementQuery.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Elements.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Entities.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Evaluator.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Exception.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/FormElement.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/HtmlTreeBuilder+Foreign.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/HtmlTreeBuilder+Template.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/HtmlTreeBuilder.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/HtmlTreeBuilderState.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/LRUCache.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Mutex.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Node.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/NodeTraversor.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/NodeVisitor.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/OrderedSet.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/ParseError.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/ParseErrorList.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/ParseSettings.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Parser.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/ParsingStrings.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Pattern.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Profiler.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/QueryParser.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/QueryParserCache.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/SelectorEvalContext.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/SelectorQueryKey.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/SourceRange.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/StreamReader.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/String.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/StringBuilder.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/StringUtil.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/StructuralEvaluator.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/SwiftSoup.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Tag.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/TextNode.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Token.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/TokenQueue.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Tokeniser.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/TokeniserState.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/TreeBuilder.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/UTF8Arrays.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/UnicodeScalar.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Validate.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/Whitelist.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/XmlDeclaration.swift /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup/Sources/XmlTreeBuilder.swift (in target 'SwiftSoup' from project 'SwiftSoup')
+
+CompileSwift normal arm64 (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj
+    
+
+SwiftDriver\ Compilation SwiftSoup normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SwiftSoup -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.SwiftFileList -DSWIFT_PACKAGE -DXcode -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios13.0 -g -module-cache-path /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -suppress-warnings -swift-version 6 -I /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/Developer/Library/Frameworks -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Ns--/Ns--/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.swiftmodule -user-module-version 2.15.1 -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex/Session.modulevalidation -package-name swiftsoup -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup_const_extract_protocols.json -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/DerivedSources -Xcc -DSWIFT_PACKAGE -emit-objc-header -emit-objc-header-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup-Swift.h -working-directory /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj -no-emit-module-separately-wmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Attribute.swift, AttributeMutationTracking.swift, Attributes.swift, BinarySearch.swift, BooleanAttribute.swift, ByteSlice.swift, CharacterExt.swift, CharacterReader.swift, Cleaner.swift, Collector.swift, CombiningEvaluator.swift, Comment.swift, CssSelector.swift, DataNode.swift, DebugTrace.swift, Document.swift, DocumentType.swift, Element.swift, ElementQuery.swift, Elements.swift, Entities.swift, Evaluator.swift, Exception.swift, FormElement.swift, HtmlTreeBuilder+Foreign.swift, HtmlTreeBuilder+Template.swift, HtmlTreeBuilder.swift, HtmlTreeBuilderState.swift, LRUCache.swift, Mutex.swift, Node.swift, NodeTraversor.swift, NodeVisitor.swift, OrderedSet.swift, ParseError.swift, ParseErrorList.swift, ParseSettings.swift, Parser.swift, ParsingStrings.swift, Pattern.swift, Profiler.swift, QueryParser.swift, QueryParserCache.swift, SelectorEvalContext.swift, SelectorQueryKey.swift, SourceRange.swift, StreamReader.swift, String.swift, StringBuilder.swift, StringUtil.swift, StructuralEvaluator.swift, SwiftSoup.swift, Tag.swift, TextNode.swift, Token.swift, TokenQueue.swift, Tokeniser.swift, TokeniserState.swift, TreeBuilder.swift, UTF8Arrays.swift, UnicodeScalar.swift, Validate.swift, Whitelist.swift, XmlDeclaration.swift, XmlTreeBuilder.swift (in target 'SwiftSoup' from project 'SwiftSoup')
+
+SwiftDriver\ Compilation\ Requirements SwiftSoup normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SwiftSoup -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.SwiftFileList -DSWIFT_PACKAGE -DXcode -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios13.0 -g -module-cache-path /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -suppress-warnings -swift-version 6 -I /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/Developer/Library/Frameworks -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Ns--/Ns--/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.swiftmodule -user-module-version 2.15.1 -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex/Session.modulevalidation -package-name swiftsoup -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup_const_extract_protocols.json -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/DerivedSources -Xcc -DSWIFT_PACKAGE -emit-objc-header -emit-objc-header-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup-Swift.h -working-directory /Users/runner/work/Ns--/Ns--/SeeklySwift.xcodeproj -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos/SwiftSoup-Swift.h /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup-Swift.h (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup-Swift.h -o /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos/SwiftSoup-Swift.h
+
+Copy /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.swiftdoc (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.swiftdoc /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.swiftmodule (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.swiftmodule /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.abi.json (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.abi.json /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.swiftsourceinfo (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.swiftsourceinfo /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.o normal (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios13.0 -r -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -Os -w -L/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.swiftmodule -o /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.o
+
+MkDir /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_output/unthinned (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    /bin/mkdir -p /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_output/thinned (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    /bin/mkdir -p /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/Ns--/Ns--/SeeklySwift/Assets.xcassets (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/Ns--/Ns--/SeeklySwift/Assets.xcassets --compile /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region zh-Hans --target-device iphone --minimum-deployment-target 17.0 --platform iphoneos --bundle-identifier com.example.nodeseekswift --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app /Users/runner/work/Ns--/Ns--/SeeklySwift/Assets.xcassets (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/Ns--/Ns--/SeeklySwift/Assets.xcassets --compile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region zh-Hans --target-device iphone --minimum-deployment-target 17.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_output/thinned/Assets.car
+
+
+ExtractAppIntentsMetadata (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name SwiftSoup --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 13.0 --bundle-identifier swiftsoup.SwiftSoup --output /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.appintents --target-triple arm64-apple-ios13.0 --binary-file /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.o --dependency-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup_dependency_info.dat --stringsdata-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.SwiftFileList --metadata-file-list /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/SwiftSoup.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/SwiftSoup.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 17:23:35.857 appintentsmetadataprocessor[5817:20115] Starting appintentsmetadataprocessor export
+2026-12-26 17:23:35.949 appintentsmetadataprocessor[5817:20115] Extracted no relevant App Intents symbols, skipping writing output
+
+RegisterExecutionPolicyException /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.o (in target 'SwiftSoup' from project 'SwiftSoup')
+    cd /Users/runner/work/Ns--/Ns--/build/SourcePackages/checkouts/SwiftSoup
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SwiftSoup.o
+
+SwiftDriver SeeklySwift normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SeeklySwift -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -F /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Ns--/Ns--/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-generated-files.hmap -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-own-target-headers.hmap -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift-c4a2b7c2dfb3cb807886a10fefefe0c4-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-project-headers.hmap -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift-Swift.h -working-directory /Users/runner/work/Ns--/Ns-- -no-emit-module-separately-wmo
+
+SwiftCompile normal arm64 Compiling\ ChromeViews.swift,\ CommonViews.swift,\ DetailViews.swift,\ EditorViews.swift,\ FeedTemplates.swift,\ HomeViews.swift,\ LotteryViews.swift,\ Models.swift,\ Networking.swift,\ OtherViews.swift,\ Parsing.swift,\ ProfileViews.swift,\ Repositories.swift,\ SeeklyApp.swift,\ Settings.swift,\ Theme.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Views/ChromeViews.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Views/CommonViews.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Views/DetailViews.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Views/EditorViews.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Views/FeedTemplates.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Views/HomeViews.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Views/LotteryViews.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Models/Models.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Networking/Networking.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Views/OtherViews.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Parsing/Parsing.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Views/ProfileViews.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/Repositories/Repositories.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/SeeklyApp.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/ViewModels/Settings.swift /Users/runner/work/Ns--/Ns--/SeeklySwift/ViewModels/Theme.swift /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'SeeklySwift' from project 'SeeklySwift')
+CompileSwift normal arm64 (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Views/ChromeViews.swift:388:27: warning: cast from 'UIView?' to unrelated type 'UINavigationController' always fails
+        if let nav = view as? UINavigationController { return nav }
+                     ~~~~ ^   ~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Views/CommonViews.swift:3045:36: warning: 'UITextItemInteraction' was deprecated in iOS 17.0: UITextItemInteraction has been replaced by text item methods on UITextViewDelegate
+                      interaction: UITextItemInteraction) -> Bool {
+                                   ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Views/CommonViews.swift:2555:35: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+               .queryItems?.first { $0.name == "t" }?.value?
+                                 ~^
+                                 (where:            )
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Views/CommonViews.swift:2773:46: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+                          .queryItems?.first { $0.name == "t" }?.value,
+                                            ~^
+                                            (where:            )
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Views/CommonViews.swift:2824:50: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+                              .queryItems?.first { $0.name == "t" }?.value,
+                                                ~^
+                                                (where:            )
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Views/DetailViews.swift:139:45: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                await MainActor.run { [weak self] in
+                                            ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Views/LotteryViews.swift:770:48: warning: main actor-isolated static property 'muteKeyLotteryDiscovery' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+        case .discovered:   return AppSettings.muteKeyLotteryDiscovery
+                                               ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/ViewModels/Settings.swift:568:16: note: static property declared here
+    static let muteKeyLotteryDiscovery = "lottery_discovery"
+               ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Views/LotteryViews.swift:771:48: warning: main actor-isolated static property 'muteKeyLotteryDraw' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+        case .participated: return AppSettings.muteKeyLotteryDraw
+                                               ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/ViewModels/Settings.swift:569:16: note: static property declared here
+    static let muteKeyLotteryDraw = "lottery_draw"
+               ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Views/LotteryViews.swift:772:48: warning: main actor-isolated static property 'muteKeyLotteryWin' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+        case .won:          return AppSettings.muteKeyLotteryWin
+                                               ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/ViewModels/Settings.swift:570:16: note: static property declared here
+    static let muteKeyLotteryWin = "lottery_win"
+               ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Networking/Networking.swift:727:5: warning: 'nonisolated' can not be applied to variable with non-'Sendable' type 'NSCache<NSString, UIImage>'; this is an error in the Swift 6 language mode
+    nonisolated let memory: NSCache<NSString, UIImage> = {
+    ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSCache.h:13:12: note: generic class 'NSCache' does not conform to the 'Sendable' protocol
+@interface NSCache <KeyType, ObjectType> : NSObject
+           ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Networking/Networking.swift:737:5: warning: 'nonisolated' can not be applied to variable with non-'Sendable' type 'NSCache<NSString, UIImage>'; this is an error in the Swift 6 language mode
+    nonisolated let avatarMemory: NSCache<NSString, UIImage> = {
+    ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSCache.h:13:12: note: generic class 'NSCache' does not conform to the 'Sendable' protocol
+@interface NSCache <KeyType, ObjectType> : NSObject
+           ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Networking/Networking.swift:746:9: warning: non-sendable type 'NSCache<NSString, UIImage>' of property 'memory' cannot exit nonisolated context; this is an error in the Swift 6 language mode
+        memory.object(forKey: "v2|\(url)|\(Int(maxPixel))" as NSString)
+        ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSCache.h:13:12: note: generic class 'NSCache' does not conform to the 'Sendable' protocol
+@interface NSCache <KeyType, ObjectType> : NSObject
+           ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Networking/Networking.swift:763:16: warning: non-sendable type 'NSCache<NSString, UIImage>' of property 'avatarMemory' cannot exit nonisolated context; this is an error in the Swift 6 language mode
+        return avatarMemory.object(forKey: key as NSString)
+               ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSCache.h:13:12: note: generic class 'NSCache' does not conform to the 'Sendable' protocol
+@interface NSCache <KeyType, ObjectType> : NSObject
+           ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Parsing/Parsing.swift:822:29: warning: no calls to throwing functions occur within 'try' expression
+                let own = ((try? child.ownText()) ?? "")
+                            ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Parsing/Parsing.swift:953:25: warning: no calls to throwing functions occur within 'try' expression
+            let own = ((try? el.ownText()) ?? "")
+                        ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Parsing/Parsing.swift:1147:33: warning: no calls to throwing functions occur within 'try' expression
+                    let own = ((try? child.ownText()) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                                ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Repositories/Repositories.swift:1249:24: warning: instance method 'lock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode
+        Self.cacheLock.lock()
+                       ^
+Foundation.NSLock.lock:2:11: note: 'lock()' declared here
+open func lock()}
+          ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Repositories/Repositories.swift:1251:24: warning: instance method 'unlock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode
+        Self.cacheLock.unlock()
+                       ^
+Foundation.NSLock.unlock:2:11: note: 'unlock()' declared here
+open func unlock()}
+          ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Repositories/Repositories.swift:1257:24: warning: instance method 'lock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode
+        Self.cacheLock.lock(); Self.mainCommentIDCache[postID] = cid; Self.cacheLock.unlock()
+                       ^
+Foundation.NSLock.lock:2:11: note: 'lock()' declared here
+open func lock()}
+          ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Repositories/Repositories.swift:1257:86: warning: instance method 'unlock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode
+        Self.cacheLock.lock(); Self.mainCommentIDCache[postID] = cid; Self.cacheLock.unlock()
+                                                                                     ^
+Foundation.NSLock.unlock:2:11: note: 'unlock()' declared here
+open func unlock()}
+          ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Repositories/Repositories.swift:1537:21: warning: instance method 'lock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode
+        handlerLock.lock(); progressHandler = onProgress; handlerLock.unlock()
+                    ^
+Foundation.NSLock.lock:2:11: note: 'lock()' declared here
+open func lock()}
+          ^
+/Users/runner/work/Ns--/Ns--/SeeklySwift/Repositories/Repositories.swift:1537:71: warning: instance method 'unlock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode
+        handlerLock.lock(); progressHandler = onProgress; handlerLock.unlock()
+                                                                      ^
+Foundation.NSLock.unlock:2:11: note: 'unlock()' declared here
+open func unlock()}
+          ^
+
+SwiftDriver\ Compilation SeeklySwift normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SeeklySwift -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -F /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Ns--/Ns--/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-generated-files.hmap -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-own-target-headers.hmap -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift-c4a2b7c2dfb3cb807886a10fefefe0c4-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-project-headers.hmap -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift-Swift.h -working-directory /Users/runner/work/Ns--/Ns-- -no-emit-module-separately-wmo
+
+LinkAssetCatalog /Users/runner/work/Ns--/Ns--/SeeklySwift/Assets.xcassets (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-linkAssetCatalog --thinned /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app --plist-output /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/Assets.car (in target 'SeeklySwift' from project 'SeeklySwift')
+note: Emplaced /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/AppIcon60x60@2x.png (in target 'SeeklySwift' from project 'SeeklySwift')
+note: Emplaced /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/AppIcon76x76@2x~ipad.png (in target 'SeeklySwift' from project 'SeeklySwift')
+
+ProcessInfoPlistFile /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/Info.plist /Users/runner/work/Ns--/Ns--/SeeklySwift/Info.plist (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-infoPlistUtility /Users/runner/work/Ns--/Ns--/SeeklySwift/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Compiling ChromeViews.swift, CommonViews.swift, DetailViews.swift, EditorViews.swift, FeedTemplates.swift, HomeViews.swift, LotteryViews.swift, Models.swift, Networking.swift, OtherViews.swift, Parsing.swift, ProfileViews.swift, Repositories.swift, SeeklyApp.swift, Settings.swift, Theme.swift, GeneratedAssetSymbols.swift (in target 'SeeklySwift' from project 'SeeklySwift')
+
+SwiftDriver\ Compilation\ Requirements SeeklySwift normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SeeklySwift -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -F /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Ns--/Ns--/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Ns--/Ns--/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-generated-files.hmap -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-own-target-headers.hmap -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift-c4a2b7c2dfb3cb807886a10fefefe0c4-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift-project-headers.hmap -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift-Swift.h -working-directory /Users/runner/work/Ns--/Ns-- -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/SeeklySwift-Swift.h /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift-Swift.h (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift-Swift.h -o /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/DerivedSources/SeeklySwift-Swift.h
+
+Copy /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.swiftmodule (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.swiftmodule /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.swiftdoc (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.swiftdoc /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.abi.json (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.abi.json /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.swiftsourceinfo (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.swiftsourceinfo /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/SeeklySwift normal (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -Os -L/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -F/Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos -filelist /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.LinkFileList -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.swiftmodule -Wl,-no_warn_duplicate_libraries -o /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/SeeklySwift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SwiftSoup.build/Release-iphoneos/SwiftSoup.build/Objects-normal/arm64/SwiftSoup.swiftmodule
+
+GenerateDSYMFile /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app.dSYM /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/SeeklySwift (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/SeeklySwift -o /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app.dSYM
+
+ExtractAppIntentsMetadata (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name SeeklySwift --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.example.nodeseekswift --output /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/SeeklySwift --dependency-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift_dependency_info.dat --stringsdata-file /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.SwiftFileList --metadata-file-list /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/Objects-normal/arm64/SeeklySwift.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 17:25:40.725 appintentsmetadataprocessor[8039:26134] Starting appintentsmetadataprocessor export
+2026-12-26 17:25:40.730 appintentsmetadataprocessor[8039:26134] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/SeeklySwift --scan-folder /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/Frameworks --scan-folder /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/PlugIns --scan-folder /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/SystemExtensions --scan-folder /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/Extensions --platform iphoneos --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/Info.plist --temp-dir-path /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/ssu --bundle-id com.example.nodeseekswift --product-path /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app --extracted-metadata-path /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app/Metadata.appintents --metadata-file-list /Users/runner/work/Ns--/Ns--/build/Build/Intermediates.noindex/SeeklySwift.build/Release-iphoneos/SeeklySwift.build/SeeklySwift.DependencyMetadataFileList --archive-ssu-assets
+2026-12-26 17:25:40.780 appintentsnltrainingprocessor[8040:26137] Parsing options for appintentsnltrainingprocessor
+2026-12-26 17:25:40.783 appintentsnltrainingprocessor[8040:26137] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app
+
+Validate /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    builtin-validationUtility /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app (in target 'SeeklySwift' from project 'SeeklySwift')
+    cd /Users/runner/work/Ns--/Ns--
+    /usr/bin/touch -c /Users/runner/work/Ns--/Ns--/build/Build/Products/Release-iphoneos/SeeklySwift.app
+
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'SwiftSoup' from project 'SwiftSoup')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'SeeklySwift' from project 'SeeklySwift')
+** BUILD SUCCEEDED **
+
