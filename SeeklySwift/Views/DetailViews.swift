@@ -1093,8 +1093,17 @@ struct PostDetailView: View {
                            onPost: { target = .post(pid: $0) })
             }
             if let lottery = LotteryInfo(detail: d, fallbackTitle: summary.title) {
+                let resolvedTitle = d.title.isEmpty ? summary.title : d.title
                 LotteryCard(info: lottery,
+                            postTitle: resolvedTitle,
                             onMention: { target = .mention(uid: $0, name: $1) })
+                    .onAppear {
+                        LotteryNotifyStore.shared.recordDiscovery(
+                            info: lottery,
+                            postTitle: resolvedTitle,
+                            notifyLocal: false
+                        )
+                    }
             }
             if settings.showSignature, let sig = d.signature, !sig.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
@@ -1587,6 +1596,11 @@ struct PostDetailView: View {
             replyFocused = false
             showStickers = false
             showInlinePreview = false
+            if let d = vm.detail,
+               let lottery = LotteryInfo(detail: d, fallbackTitle: summary.title) {
+                let resolvedTitle = d.title.isEmpty ? summary.title : d.title
+                LotteryNotifyStore.shared.recordParticipation(info: lottery, postTitle: resolvedTitle)
+            }
             await vm.refreshLatest(
                 pageMode: settings.commentMode != "scroll")
         } catch {

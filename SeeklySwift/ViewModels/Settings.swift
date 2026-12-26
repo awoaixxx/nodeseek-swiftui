@@ -119,7 +119,9 @@ final class AppSettings: ObservableObject {
     @AppStorage("set.autoCheckIn") var autoCheckIn = true
     @AppStorage("set.notifyKeyword") var notifyKeyword = false
     @AppStorage("set.notifyInbox") var notifyInbox = false
+    @AppStorage("set.notifyLottery") var notifyLottery = true
     @AppStorage("set.keywords") var keywordsText = ""
+    @AppStorage("set.mutedThreads") var mutedThreadsRaw = ""
 
     // MARK: - 关键词屏蔽帖子（与通知关键词 set.keywords 独立）
     @AppStorage("set.blockedKeywordsEnabled") var blockedKeywordsEnabled = true
@@ -561,6 +563,35 @@ final class AppSettings: ObservableObject {
         let h = Calendar.current.component(.hour, from: Date())
         return h >= 23 || h < 7
     }
+
+    // MARK: - 消息免打扰（支持系统通知 / 抽奖通知 / 开奖通知 / 中奖通知 / 任意会话）
+    static let muteKeyLotteryDiscovery = "lottery_discovery"
+    static let muteKeyLotteryDraw = "lottery_draw"
+    static let muteKeyLotteryWin = "lottery_win"
+    static func muteKey(forThreadUID uid: Int) -> String { "thread-\(uid)" }
+
+    var mutedThreadKeys: Set<String> {
+        Set(mutedThreadsRaw
+            .split(separator: ",")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty })
+    }
+
+    func isThreadMuted(_ key: String) -> Bool {
+        mutedThreadKeys.contains(key)
+    }
+
+    func setThreadMuted(_ key: String, _ muted: Bool) {
+        var set = mutedThreadKeys
+        if muted { set.insert(key) } else { set.remove(key) }
+        mutedThreadsRaw = set.sorted().joined(separator: ",")
+        objectWillChange.send()
+        NotificationCenter.default.post(name: .nsUnreadDidChange, object: nil)
+    }
+
+    func toggleThreadMuted(_ key: String) {
+        setThreadMuted(key, !isThreadMuted(key))
+    }
 }
 
 /// 收藏帖作者/时间元信息：收藏接口只回 post_id/title/rank，
@@ -800,7 +831,7 @@ enum NotifyService {
     }
     @MainActor static func check() async {
         let s = AppSettings.shared
-        guard !Task.isCancelled, (s.notifyKeyword || s.notifyInbox), !s.inDND else { return }
+        guard !Task.isCancelled, !s.inDND else { return }
         if s.notifyInbox {
             let n = await MessageRepository().unreadCount()
             let last = UserDefaults.standard.integer(forKey: "notify.lastUnread")
@@ -809,15 +840,27 @@ enum NotifyService {
         }
         if s.notifyKeyword, !Task.isCancelled {
             let kws = s.keywordsText.split(whereSeparator: { ",， ".contains($0) }).map(String.init).filter { !$0.isEmpty }
-            guard !kws.isEmpty, let posts = try? await PostRepository().list(category: .all, sort: .newPost, page: 1) else { return }
-            var seen = Set(UserDefaults.standard.array(forKey: "notify.seenPosts") as? [Int] ?? [])
-            for p in posts where kws.contains(where: { p.title.lowercased().contains($0.lowercased()) }) && !seen.contains(p.id) {
-                push(title: "关键词命中", body: p.title); seen.insert(p.id)
+            if !kws.isEmpty, let posts = try? await PostRepository().list(category: .all, sort: .newPost, page: 1) {
+                var seen = Set(UserDefaults.standard.array(forKey: "notify.seenPosts") as? [Int] ?? [])
+                for p in posts where kws.contains(where: { p.title.lowercased().contains($0.lowercased()) }) && !seen.contains(p.id) {
+                    push(title: "关键词命中", body: p.title); seen.insert(p.id)
+                }
+                // Set 无序，suffix 会随机丢条目导致重复推送；
+                // 按 id 排序保留最大的 500 个（新帖 id 更大）。
+                UserDefaults.standard.set(Array(seen.sorted().suffix(500)), forKey: "notify.seenPosts")
             }
-            // Set 无序，suffix 会随机丢条目导致重复推送；
-            // 按 id 排序保留最大的 500 个（新帖 id 更大）。
-            UserDefaults.standard.set(Array(seen.sorted().suffix(500)), forKey: "notify.seenPosts")
         }
+        if s.notifyLottery, !Task.isCancelled {
+            await LotteryNotifyStore.shared.checkDueLotteries(currentUser: SessionStore.shared.currentUser)
+            if let posts = try? await PostRepository().list(category: .all, sort: .newPost, page: 1) {
+                await LotteryNotifyStore.shared.scanRecentPosts(posts)
+            }
+        }
+    }
+    @MainActor static func pushIfAllowed(muteKey: String, title: String, body: String) {
+        let s = AppSettings.shared
+        guard !s.inDND, !s.isThreadMuted(muteKey) else { return }
+        push(title: title, body: body)
     }
     static func push(title: String, body: String) {
         let c = UNMutableNotificationContent(); c.title = title; c.body = body; c.sound = .default

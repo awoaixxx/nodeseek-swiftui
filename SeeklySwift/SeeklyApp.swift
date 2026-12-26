@@ -122,12 +122,17 @@ struct RootView: View {
                 // 请求失败保留旧红点，不误清零、不广播。
                 if let latest = await MessageRepository().unreadCountIfAvailable() {
                     guard !Task.isCancelled, session.currentID == accountID else { return }
-                    let changed = (latest != unread)
-                    unread = latest
+                    let lotteryUnread = LotteryNotifyStore.shared.totalUnmutedUnread(settings: settings)
+                    let total = latest + lotteryUnread
+                    let changed = (total != unread)
+                    unread = total
                     UserDefaults.standard.set(latest, forKey: "notify.lastUnread")
                     if changed {
                         NotificationCenter.default.post(name: .nsUnreadDidChange, object: nil)
                     }
+                }
+                if settings.notifyLottery {
+                    await LotteryNotifyStore.shared.checkDueLotteries(currentUser: session.currentUser)
                 }
                 do {
                     try await Task.sleep(for: .seconds(30))
@@ -196,7 +201,7 @@ struct RootView: View {
         let accountID = session.currentID
         guard let latest = await MessageRepository().unreadCountIfAvailable(),
               !Task.isCancelled, session.currentID == accountID else { return }
-        unread = latest
+        unread = latest + LotteryNotifyStore.shared.totalUnmutedUnread(settings: settings)
         UserDefaults.standard.set(latest, forKey: "notify.lastUnread")
     }
 

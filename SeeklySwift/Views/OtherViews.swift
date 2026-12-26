@@ -665,10 +665,12 @@ struct MessagesView: View {
     /// 但更早的对方私信仍可能未读，全部已读入口要能覆盖。
     @State private var unreadMessage = 0
     @State private var markingAll = false
+    @ObservedObject private var lotteryStore = LotteryNotifyStore.shared
 
     private var hasAnyUnread: Bool {
         unreadReply > 0 || unreadAtMe > 0 || unreadMessage > 0
-            || threads.contains { $0.unread > 0 }
+            || lotteryStore.totalUnmutedUnread(settings: settings) > 0
+            || threads.contains { $0.unread > 0 && !settings.isThreadMuted(AppSettings.muteKey(forThreadUID: $0.uid)) }
     }
     /// 上次加载所属账号：切号后先清旧账号列表与角标，
     /// 免得加载失败时还留着上个号的私信/未读数。
@@ -688,12 +690,14 @@ struct MessagesView: View {
         case user(uid: Int, name: String)
         case notice(NoticeKind)
         case myComments(uid: Int)
+        case lottery(LotteryNotificationKind)
         var id: String {
             switch self {
             case .chat(let t): return "c-\(t.uid)"
             case .user(let uid, let name): return "u-\(uid)-\(name)"
             case .notice(let k): return "n-\(k.rawValue)"
             case .myComments(let uid): return "mc-\(uid)"
+            case .lottery(let k): return "l-\(k.rawValue)"
             }
         }
     }
@@ -716,6 +720,9 @@ struct MessagesView: View {
 
                     Divider()
                         .padding(.top, 6)
+
+                    // 抽奖通知 / 开奖通知 / 中奖通知（本地持久化，支持免打扰）
+                    lotteryNotificationRows
 
                     // 下方：未登录引导 或 私聊消息列表
                     if !isLoggedIn {
@@ -805,6 +812,8 @@ struct MessagesView: View {
                     // 我的评论：复用现有 MyContentListView 真实数据
                     // （PostRepository.userPosts tab=comments），无新接口。
                     MyContentListView(uid: uid, tab: "comments", title: "我的评论")
+                case .lottery(let kind):
+                    LotteryNotificationListView(kind: kind)
                 }
             }
             .task(id: "\(session.currentID)-\(isLoggedIn)") { await load() }
@@ -949,9 +958,134 @@ struct MessagesView: View {
         .padding(.vertical, 64)
     }
 
+    // MARK: 抽奖 / 开奖 / 中奖通知行
+    @ViewBuilder
+    private var lotteryNotificationRows: some View {
+        let showKinds: [LotteryNotificationKind] = [
+            .won, .participated, .discovered
+        ].filter { kind in
+            if kind == .won {
+                return !lotteryStore.items(for: .won).isEmpty
+            }
+            if kind == .participated {
+                return !lotteryStore.items(for: .participated).isEmpty
+            }
+            return settings.notifyLottery || !lotteryStore.items(for: .discovered).isEmpty
+        }
+        ForEach(showKinds, id: \.rawValue) { kind in
+            lotteryThreadRow(kind)
+            Divider().padding(.leading, 74)
+        }
+    }
+
+    private func lotteryThreadRow(_ kind: LotteryNotificationKind) -> some View {
+        let items = lotteryStore.items(for: kind)
+        let latest = items.first
+        let unread = lotteryStore.unreadCount(for: kind)
+        let muted = settings.isThreadMuted(kind.muteKey)
+        let iconColor: Color = kind == .won ? .orange : (kind == .participated ? .blue : .red)
+        let subtitle: String = {
+            guard let latest else {
+                switch kind {
+                case .discovered:   return "含开奖链接的新帖会推送到这里"
+                case .participated: return "参与抽奖后在此提醒开奖"
+                case .won:          return "中奖后直接在这里通知"
+                }
+            }
+            if kind == .won {
+                let rank = latest.winnerRank.map { "第\($0)名" } ?? "已中奖"
+                return "恭喜中奖：\(latest.prizeText)（\(rank)）"
+            }
+            return latest.postTitle
+        }()
+        let timeLabel: String = {
+            guard let date = latest?.createdAt else { return "" }
+            let diff = Int(Date().timeIntervalSince(date))
+            if diff < 60 { return "刚刚" }
+            if diff < 3600 { return "\(diff / 60)分钟前" }
+            if diff < 86400 { return "\(diff / 3600)小时前" }
+            let f = DateFormatter()
+            f.locale = Locale(identifier: "zh_CN")
+            f.dateFormat = "M/d"
+            return f.string(from: date)
+        }()
+
+        return HStack(spacing: 12) {
+            ZStack {
+                Circle()
+                    .fill(iconColor.opacity(0.14))
+                    .frame(width: 46, height: 46)
+                Image(systemName: kind.icon)
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundColor(iconColor)
+            }
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 5) {
+                    Text(kind.title)
+                        .font(settings.font(15, weight: .semibold))
+                        .foregroundColor(.primary)
+                        .lineLimit(1)
+                    Spacer()
+                    if muted {
+                        Image(systemName: "bell.slash.fill")
+                            .font(.system(size: 11))
+                            .foregroundColor(.secondary.opacity(0.75))
+                    }
+                    if !timeLabel.isEmpty {
+                        Text(timeLabel).font(.footnote).foregroundColor(.secondary)
+                    }
+                }
+                HStack {
+                    Text(subtitle)
+                        .font(settings.font(14))
+                        .foregroundColor(kind == .won && latest != nil ? .orange : .secondary)
+                        .lineLimit(1)
+                    Spacer()
+                    if unread > 0 {
+                        if muted {
+                            Circle()
+                                .fill(Color.secondary.opacity(0.55))
+                                .frame(width: 8, height: 8)
+                        } else {
+                            Text(verbatim: unread > 99 ? "99+" : String(unread))
+                                .font(.caption2)
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 6).padding(.vertical, 2)
+                                .background(Color.red)
+                                .clipShape(Capsule())
+                        }
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 10)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            chrome.expand()
+            msgTarget = .lottery(kind)
+        }
+        .contextMenu {
+            Button {
+                settings.toggleThreadMuted(kind.muteKey)
+            } label: {
+                Label(muted ? "取消免打扰" : "消息免打扰",
+                      systemImage: muted ? "bell.fill" : "bell.slash.fill")
+            }
+            if unread > 0 {
+                Button {
+                    lotteryStore.markAllRead(for: kind)
+                } label: {
+                    Label("标记已读", systemImage: "checkmark.circle")
+                }
+            }
+        }
+    }
+
     // MARK: 私聊单行
     private func chatThreadRow(_ t: MessageThread) -> some View {
-        HStack(spacing: 12) {
+        let muteKey = AppSettings.muteKey(forThreadUID: t.uid)
+        let muted = settings.isThreadMuted(muteKey)
+        return HStack(spacing: 12) {
             UserProfileTap(uid: t.uid, name: sanitizedDisplayName(t.name, uid: t.uid),
                            onTap: { msgTarget = .user(uid: $0, name: $1) }) {
                 AvatarView(uid: t.uid, pageURL: t.avatarURL, size: 46,
@@ -959,15 +1093,17 @@ struct MessagesView: View {
             }
             VStack(alignment: .leading, spacing: 3) {
                 HStack {
-                    UserProfileTap(uid: t.uid, name: sanitizedDisplayName(t.name, uid: t.uid),
-                                   onTap: { msgTarget = .user(uid: $0, name: $1) }) {
-                        Text(sanitizedDisplayName(t.name, uid: t.uid))
-                            .font(settings.font(15, weight: .semibold))
-                            .foregroundColor(.primary)
-                            .padding(.vertical, 2)
-                            .contentShape(Rectangle())
-                    }
+                    Text(sanitizedDisplayName(t.name, uid: t.uid))
+                        .font(settings.font(15, weight: .semibold))
+                        .foregroundColor(.primary)
+                        .lineLimit(1)
+                        .padding(.vertical, 2)
                     Spacer()
+                    if muted {
+                        Image(systemName: "bell.slash.fill")
+                            .font(.system(size: 11))
+                            .foregroundColor(.secondary.opacity(0.75))
+                    }
                     Text(t.timeText).font(.footnote).foregroundColor(.secondary)
                 }
                 HStack {
@@ -977,12 +1113,18 @@ struct MessagesView: View {
                         .lineLimit(1)
                     Spacer()
                     if t.unread > 0 {
-                        Text(verbatim: String(t.unread))
-                            .font(.caption2)
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 6).padding(.vertical, 2)
-                            .background(Color.red)
-                            .clipShape(Capsule())
+                        if muted {
+                            Circle()
+                                .fill(Color.secondary.opacity(0.55))
+                                .frame(width: 8, height: 8)
+                        } else {
+                            Text(verbatim: String(t.unread))
+                                .font(.caption2)
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 6).padding(.vertical, 2)
+                                .background(Color.red)
+                                .clipShape(Capsule())
+                        }
                     } else if t.lastMine {
                         Text(t.lastViewed ? "已读" : "未读")
                             .font(.system(size: 11, weight: .medium))
@@ -995,6 +1137,14 @@ struct MessagesView: View {
         .padding(.horizontal, 16).padding(.vertical, 10)
         .contentShape(Rectangle())
         .onTapGesture { msgTarget = .chat(t) }
+        .contextMenu {
+            Button {
+                settings.toggleThreadMuted(muteKey)
+            } label: {
+                Label(muted ? "取消免打扰" : "消息免打扰",
+                      systemImage: muted ? "bell.fill" : "bell.slash.fill")
+            }
+        }
     }
 
     private func load() async {
@@ -1042,6 +1192,7 @@ struct MessagesView: View {
     /// 状态回滚展示。成功后广播刷新底栏总未读角标。
     private func markAllRead() async {
         guard !markingAll, hasAnyUnread else { return }
+        lotteryStore.markAllRead()
         let accountID = session.currentID
         markingAll = true
         defer { markingAll = false }
@@ -1365,12 +1516,18 @@ struct ChatView: View {
             && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
+    private var isSystemThread: Bool {
+        let lower = peerName.lowercased()
+        return thread.uid == 1 || peerName.contains("系统") || lower.contains("system")
+    }
+
     /// 气泡链接原生路由：站内帖子带 #楼层定位、用户进主页、
     /// 其余站内页登录态内嵌网页，真外链按链接打开方式设置。
     private func handleChatLink(_ url: URL) {
         if RichLink.handle(
             url,
             onMention: { uid, name in
+                guard !isSystemThread else { return }
                 navTarget = .user(uid: uid, name: name)
             },
             onPost: { pid in
@@ -1565,29 +1722,37 @@ struct ChatView: View {
 
             Spacer(minLength: 4)
 
-            Button { navTarget = .user(uid: thread.uid, name: peerName) } label: {
-                HStack(spacing: 8) {
+            HStack(spacing: 8) {
+                Button { navTarget = .user(uid: thread.uid, name: peerName) } label: {
                     AvatarView(uid: thread.uid, pageURL: thread.avatarURL,
                                size: 28, name: peerName)
-                    Text(peerName)
-                        .font(settings.font(15, weight: .semibold))
-                        .foregroundColor(.primary)
-                        .lineLimit(1)
                 }
-                .padding(.leading, 6)
-                .padding(.trailing, 14)
-                .frame(height: 40)
+                .buttonStyle(.plain)
+                Text(peerName)
+                    .font(settings.font(15, weight: .semibold))
+                    .foregroundColor(.primary)
+                    .lineLimit(1)
             }
-            .buttonStyle(.plain)
+            .padding(.leading, 6)
+            .padding(.trailing, 14)
+            .frame(height: 40)
             .glassCapsule(radius: 20)
 
             Spacer(minLength: 4)
 
+            let muteKey = AppSettings.muteKey(forThreadUID: thread.uid)
+            let isMuted = settings.isThreadMuted(muteKey)
             Menu {
                 Button {
                     navTarget = .user(uid: thread.uid, name: peerName)
                 } label: {
                     Label("查看对方主页", systemImage: "person.crop.circle")
+                }
+                Button {
+                    settings.toggleThreadMuted(muteKey)
+                } label: {
+                    Label(isMuted ? "取消免打扰" : "消息免打扰",
+                          systemImage: isMuted ? "bell.fill" : "bell.slash.fill")
                 }
                 Button {
                     Task { await load() }
@@ -1717,6 +1882,7 @@ struct ChatView: View {
                 myUID: session.currentUser?.uid ?? 0,
                 myName: session.currentUser?.displayName ?? "",
                 myAvatarURL: session.currentUser?.avatarURL,
+                disableUserProfileLinks: isSystemThread,
                 onTapPeerAvatar: { navTarget = .user(uid: thread.uid, name: peerName) },
                 onLink: { handleChatLink($0) }
             )
@@ -1906,6 +2072,7 @@ private struct ChatMessageRow: View {
     let myUID: Int
     let myName: String
     let myAvatarURL: String?
+    var disableUserProfileLinks: Bool = false
     let onTapPeerAvatar: () -> Void
     let onLink: (URL) -> Void
     @EnvironmentObject var settings: AppSettings
@@ -1921,7 +2088,9 @@ private struct ChatMessageRow: View {
                         .fixedSize()
                         .padding(.bottom, 3)
                     ChatBubbleContent(text: message.text, mine: true,
-                                      isGroupStart: isGroupStart, onLink: onLink)
+                                      isGroupStart: isGroupStart,
+                                      disableUserProfileLinks: disableUserProfileLinks,
+                                      onLink: onLink)
                 }
                 if isGroupStart && myUID > 0 {
                     AvatarView(uid: myUID, pageURL: myAvatarURL, size: 34, name: myName)
@@ -1938,7 +2107,9 @@ private struct ChatMessageRow: View {
                     Color.clear.frame(width: 34, height: 1)
                 }
                 ChatBubbleContent(text: message.text, mine: false,
-                                  isGroupStart: isGroupStart, onLink: onLink)
+                                  isGroupStart: isGroupStart,
+                                  disableUserProfileLinks: disableUserProfileLinks,
+                                  onLink: onLink)
                 Spacer(minLength: 44)
             }
         }
@@ -1952,6 +2123,7 @@ private struct ChatBubbleContent: View {
     let text: String
     let mine: Bool
     let isGroupStart: Bool
+    var disableUserProfileLinks: Bool = false
     let onLink: (URL) -> Void
     @Environment(\.colorScheme) private var scheme
     @EnvironmentObject var settings: AppSettings
@@ -2021,6 +2193,17 @@ private struct ChatBubbleContent: View {
         }
     }
 
+    private func isUserProfileURL(_ url: URL) -> Bool {
+        let comps = url.pathComponents.filter { $0 != "/" }
+        if comps.count == 2 && comps[0] == "space" { return true }
+        if url.path == "/member",
+           URLComponents(url: url, resolvingAgainstBaseURL: false)?
+               .queryItems?.contains(where: { $0.name == "t" }) == true {
+            return true
+        }
+        return false
+    }
+
     /// 解析消息中的 Markdown 链接 [文本](url) 与裸链接，生成
     /// 可点击富文本；对方气泡跟随主题色、自己气泡白色带下划线保对比度。
     /// 长按复制仍用原始文本 str，不受渲染影响。
@@ -2049,11 +2232,17 @@ private struct ChatBubbleContent: View {
                 let urlStr = ns.substring(with: m.range(at: 2))
                 var seg = AttributedString(label)
                 if let url = RichLink.resolved(urlStr) {
-                    seg.link = url
+                    if disableUserProfileLinks && isUserProfileURL(url) {
+                        result.append(seg)
+                    } else {
+                        seg.link = url
+                        seg.foregroundColor = linkTint
+                        if mine { seg.underlineStyle = .single }
+                        result.append(seg)
+                    }
+                } else {
+                    result.append(seg)
                 }
-                seg.foregroundColor = linkTint
-                if mine { seg.underlineStyle = .single }
-                result.append(seg)
             } else if m.range(at: 3).location != NSNotFound {
                 var urlStr = ns.substring(with: m.range(at: 3))
                 // 裸链接尾随的中英文标点不进链接，留作普通文本。
@@ -2066,11 +2255,12 @@ private struct ChatBubbleContent: View {
                     urlStr.removeLast()
                 }
                 var seg = AttributedString(urlStr)
-                if let url = URL(string: urlStr) {
+                if let url = URL(string: urlStr),
+                   !(disableUserProfileLinks && isUserProfileURL(url)) {
                     seg.link = url
+                    seg.foregroundColor = linkTint
+                    if mine { seg.underlineStyle = .single }
                 }
-                seg.foregroundColor = linkTint
-                if mine { seg.underlineStyle = .single }
                 result.append(seg)
                 if !trailing.isEmpty {
                     result.append(AttributedString(trailing))

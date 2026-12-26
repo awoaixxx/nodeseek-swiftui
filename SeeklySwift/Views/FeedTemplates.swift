@@ -245,7 +245,7 @@ private struct ClarityPostRow: View {
             }
 
             VStack(alignment: .leading, spacing: 6 * settings.layout) {
-                HStack(alignment: .top, spacing: 4) {
+                HStack(alignment: .top, spacing: 6) {
                     Text(post.title)
                         .font(settings.font(15.5 * settings.layoutFontScale,
                                             weight: isRead ? .regular : .medium))
@@ -253,7 +253,22 @@ private struct ClarityPostRow: View {
                         .foregroundColor(titleColor)
                         .lineLimit(titleLines)
                         .multilineTextAlignment(.leading)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                    if theme.id == .clarity, let r = post.requiredLevel, r > 0 {
+                        Text(r == 255 ? "私密" : "Lv.\(r)")
+                            .font(.system(size: 10.5, weight: .medium))
+                            .foregroundColor(theme.accent)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 1.5)
+                            .background(
+                                theme.accent.opacity(theme.isDark ? 0.22 : 0.14),
+                                in: RoundedRectangle(cornerRadius: 4, style: .continuous)
+                            )
+                            .fixedSize()
+                            .padding(.top, 2)
+                    }
+
+                    Spacer(minLength: 0)
 
                     if post.pinned {
                         Image(systemName: "bookmark.fill")
@@ -277,7 +292,7 @@ private struct ClarityPostRow: View {
                             .font(.system(size: 9.5))
                             .foregroundColor(metaColor)
                     }
-                    if let r = post.requiredLevel, r > 0 {
+                    if theme.id != .clarity, let r = post.requiredLevel, r > 0 {
                         Text(r == 255 ? "私密" : "Lv.\(r)")
                             .font(.system(size: 10, weight: .medium))
                             .foregroundColor(theme.accent.opacity(0.9))

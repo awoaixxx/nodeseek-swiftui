@@ -24,8 +24,8 @@ targets:
         CFBundleLocalizations:
           - zh-Hans
           - en
-        CFBundleShortVersionString: "1.13"
-        CFBundleVersion: "14"
+        CFBundleShortVersionString: "1.14"
+        CFBundleVersion: "15"
         UILaunchStoryboardName: ""
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
@@ -44,8 +44,8 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
         SWIFT_VERSION: "5.0"
-        MARKETING_VERSION: "1.13"
-        CURRENT_PROJECT_VERSION: "14"
+        MARKETING_VERSION: "1.14"
+        CURRENT_PROJECT_VERSION: "15"
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGNING_ALLOWED: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

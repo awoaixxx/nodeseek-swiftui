@@ -95,6 +95,18 @@ struct LotteryInfo {
                   quantity: item.quantity ?? (single ? (declared ?? linkCount) : 1))
         }
     }
+
+    init(postID: Int, timeMs: Int64, count: Int, startFloor: Int,
+         removeDuplicates: Bool, drawDate: Date?, url: URL, prizes: [Prize]) {
+        self.postID = postID
+        self.timeMs = timeMs
+        self.count = count
+        self.startFloor = startFloor
+        self.removeDuplicates = removeDuplicates
+        self.drawDate = drawDate
+        self.url = url
+        self.prizes = prizes
+    }
 }
 
 /// 主楼底部的抽奖卡片：礼物图标 + 奖品内容 + 数量。
@@ -103,9 +115,11 @@ struct LotteryInfo {
 /// 显示加载/重试，不显示假名单。
 struct LotteryCard: View {
     var info: LotteryInfo
+    var postTitle: String = ""
     /// 中奖用户点进内部主页（详情根单一 navigationDestination）。
     var onMention: ((Int, String) -> Void)? = nil
     @EnvironmentObject var settings: AppSettings
+    @EnvironmentObject var session: SessionStore
     @State private var showPage = false
     @State private var winners: [LotteryWinner]?
     @State private var loadingWinners = false
@@ -208,6 +222,12 @@ struct LotteryCard: View {
                     return
                 }
                 winners = result
+                LotteryNotifyStore.shared.evaluateWinners(
+                    info: info,
+                    postTitle: postTitle,
+                    winners: result,
+                    currentUser: session.currentUser
+                )
             } catch {
                 if tick == retryTick, !Task.isCancelled {
                     winnersFailed = true
@@ -727,5 +747,558 @@ struct LotteryCreateModalView: View {
         } catch {
             errorMessage = "保存失败：\(error.localizedDescription)"
         }
+    }
+}
+
+// MARK: - 抽奖 / 开奖 / 中奖本地通知中心
+
+enum LotteryNotificationKind: String, Codable, Hashable {
+    case discovered   // 发现包含开奖链接的帖子
+    case participated // 参与抽奖后的开奖通知
+    case won          // 中奖通知
+
+    var title: String {
+        switch self {
+        case .discovered:   return "抽奖通知"
+        case .participated: return "开奖通知"
+        case .won:          return "中奖通知"
+        }
+    }
+
+    var muteKey: String {
+        switch self {
+        case .discovered:   return AppSettings.muteKeyLotteryDiscovery
+        case .participated: return AppSettings.muteKeyLotteryDraw
+        case .won:          return AppSettings.muteKeyLotteryWin
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .discovered:   return "gift.fill"
+        case .participated: return "clock.badge.checkmark.fill"
+        case .won:          return "trophy.fill"
+        }
+    }
+}
+
+struct LotteryNotificationItem: Identifiable, Codable, Hashable {
+    var id: String
+    var kind: LotteryNotificationKind
+    var postID: Int
+    var postTitle: String
+    var prizeText: String
+    var drawDate: Date?
+    var luckyURL: String
+    var timeMs: Int64
+    var count: Int
+    var startFloor: Int
+    var removeDuplicates: Bool
+    var createdAt: Date
+    var unread: Bool
+    var winnerRank: Int?
+    var winnerFloor: Int?
+    var notifiedDrawn: Bool = false
+    var notifiedWon: Bool = false
+
+    var asLotteryInfo: LotteryInfo? {
+        guard let url = URL(string: luckyURL) else { return nil }
+        return LotteryInfo(
+            postID: postID,
+            timeMs: timeMs,
+            count: count,
+            startFloor: startFloor,
+            removeDuplicates: removeDuplicates,
+            drawDate: drawDate,
+            url: url,
+            prizes: [LotteryInfo.Prize(id: 0, name: prizeText, quantity: count)]
+        )
+    }
+}
+
+@MainActor
+final class LotteryNotifyStore: ObservableObject {
+    static let shared = LotteryNotifyStore()
+
+    @Published private(set) var items: [LotteryNotificationItem] = []
+
+    private let storageKey = "local.lotteryNotifications.v1"
+    private let scannedKey = "local.lotteryScannedPostIDs.v1"
+    private var scannedPostIDs: Set<Int> = []
+    private var isScanning = false
+    private var isCheckingDue = false
+
+    private init() {
+        load()
+    }
+
+    func items(for kind: LotteryNotificationKind) -> [LotteryNotificationItem] {
+        items.filter { $0.kind == kind }
+            .sorted { $0.createdAt > $1.createdAt }
+    }
+
+    func unreadCount(for kind: LotteryNotificationKind) -> Int {
+        items.filter { $0.kind == kind && $0.unread }.count
+    }
+
+    func totalUnmutedUnread(settings: AppSettings) -> Int {
+        var total = 0
+        for kind in [LotteryNotificationKind.discovered, .participated, .won] {
+            if !settings.isThreadMuted(kind.muteKey) {
+                total += unreadCount(for: kind)
+            }
+        }
+        return total
+    }
+
+    func markRead(id: String) {
+        guard let idx = items.firstIndex(where: { $0.id == id }), items[idx].unread else { return }
+        items[idx].unread = false
+        save()
+        NotificationCenter.default.post(name: .nsUnreadDidChange, object: nil)
+    }
+
+    func markAllRead(for kind: LotteryNotificationKind? = nil) {
+        var changed = false
+        for idx in items.indices {
+            if kind == nil || items[idx].kind == kind {
+                if items[idx].unread {
+                    items[idx].unread = false
+                    changed = true
+                }
+            }
+        }
+        if changed {
+            save()
+            NotificationCenter.default.post(name: .nsUnreadDidChange, object: nil)
+        }
+    }
+
+    func remove(id: String) {
+        let before = items.count
+        items.removeAll { $0.id == id }
+        if items.count != before {
+            save()
+            NotificationCenter.default.post(name: .nsUnreadDidChange, object: nil)
+        }
+    }
+
+    private func prizeSummary(from info: LotteryInfo, fallbackTitle: String) -> String {
+        let names = info.prizes.map { $0.quantity > 1 ? "\($0.name) ×\($0.quantity)" : $0.name }
+        let joined = names.joined(separator: "、")
+        return joined.isEmpty ? fallbackTitle : joined
+    }
+
+    /// 发现含有开奖链接的帖子时推送到「抽奖通知」。
+    func recordDiscovery(info: LotteryInfo, postTitle: String, notifyLocal: Bool = true) {
+        scannedPostIDs.insert(info.postID)
+        let id = "disc-\(info.postID)"
+        let prize = prizeSummary(from: info, fallbackTitle: postTitle)
+        if let idx = items.firstIndex(where: { $0.id == id }) {
+            items[idx].postTitle = postTitle.isEmpty ? items[idx].postTitle : postTitle
+            items[idx].prizeText = prize
+            items[idx].drawDate = info.drawDate
+            items[idx].luckyURL = info.url.absoluteString
+            items[idx].timeMs = info.timeMs
+            items[idx].count = info.count
+            items[idx].startFloor = info.startFloor
+            items[idx].removeDuplicates = info.removeDuplicates
+            save()
+            return
+        }
+        let item = LotteryNotificationItem(
+            id: id,
+            kind: .discovered,
+            postID: info.postID,
+            postTitle: postTitle.isEmpty ? "抽奖帖 #\(info.postID)" : postTitle,
+            prizeText: prize,
+            drawDate: info.drawDate,
+            luckyURL: info.url.absoluteString,
+            timeMs: info.timeMs,
+            count: info.count,
+            startFloor: info.startFloor,
+            removeDuplicates: info.removeDuplicates,
+            createdAt: Date(),
+            unread: true,
+            winnerRank: nil,
+            winnerFloor: nil
+        )
+        items.insert(item, at: 0)
+        trimAndSave()
+        NotificationCenter.default.post(name: .nsUnreadDidChange, object: nil)
+        if notifyLocal {
+            NotifyService.pushIfAllowed(
+                muteKey: LotteryNotificationKind.discovered.muteKey,
+                title: "发现新抽奖",
+                body: "\(item.postTitle)"
+            )
+        }
+    }
+
+    /// 参与抽奖（在含开奖链接的帖子发表回复）后，在消息列表添加「开奖通知」。
+    func recordParticipation(info: LotteryInfo, postTitle: String) {
+        let id = "part-\(info.postID)"
+        let prize = prizeSummary(from: info, fallbackTitle: postTitle)
+        let alreadyDrawn = (info.drawDate.map { $0 <= Date() } ?? false)
+        if let idx = items.firstIndex(where: { $0.id == id }) {
+            items[idx].postTitle = postTitle.isEmpty ? items[idx].postTitle : postTitle
+            items[idx].prizeText = prize
+            items[idx].drawDate = info.drawDate
+            items[idx].luckyURL = info.url.absoluteString
+            items[idx].timeMs = info.timeMs
+            items[idx].count = info.count
+            items[idx].startFloor = info.startFloor
+            items[idx].removeDuplicates = info.removeDuplicates
+            items[idx].createdAt = Date()
+            save()
+            return
+        }
+        let item = LotteryNotificationItem(
+            id: id,
+            kind: .participated,
+            postID: info.postID,
+            postTitle: postTitle.isEmpty ? "抽奖帖 #\(info.postID)" : postTitle,
+            prizeText: prize,
+            drawDate: info.drawDate,
+            luckyURL: info.url.absoluteString,
+            timeMs: info.timeMs,
+            count: info.count,
+            startFloor: info.startFloor,
+            removeDuplicates: info.removeDuplicates,
+            createdAt: Date(),
+            unread: true,
+            winnerRank: nil,
+            winnerFloor: nil,
+            notifiedDrawn: alreadyDrawn,
+            notifiedWon: false
+        )
+        items.insert(item, at: 0)
+        trimAndSave()
+        NotificationCenter.default.post(name: .nsUnreadDidChange, object: nil)
+    }
+
+    /// 核对中奖名单：如当前用户中奖，直接添加「中奖通知」并推送本地消息。
+    func evaluateWinners(info: LotteryInfo, postTitle: String,
+                         winners: [LotteryWinner], currentUser: NSUser?) {
+        let resolvedTitle = postTitle.isEmpty ? (items.first { $0.postID == info.postID }?.postTitle ?? "抽奖帖 #\(info.postID)") : postTitle
+        let prize = prizeSummary(from: info, fallbackTitle: resolvedTitle)
+
+        // 更新已参与记录的开奖状态
+        if let idx = items.firstIndex(where: { $0.id == "part-\(info.postID)" }) {
+            if !items[idx].notifiedDrawn {
+                items[idx].notifiedDrawn = true
+                items[idx].unread = true
+                items[idx].createdAt = Date()
+                save()
+                NotificationCenter.default.post(name: .nsUnreadDidChange, object: nil)
+                NotifyService.pushIfAllowed(
+                    muteKey: LotteryNotificationKind.participated.muteKey,
+                    title: "抽奖已开奖",
+                    body: resolvedTitle
+                )
+            }
+        }
+
+        guard let user = currentUser else { return }
+        let myUID = user.uid
+        let myName = user.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let myDisplay = user.displayName.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard let matched = winners.first(where: { w in
+            if myUID > 0, w.uid == myUID { return true }
+            let wn = w.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            return !wn.isEmpty && (wn == myName || wn == myDisplay)
+        }) else { return }
+
+        let winID = "win-\(info.postID)"
+        if items.contains(where: { $0.id == winID && $0.notifiedWon }) { return }
+        if let idx = items.firstIndex(where: { $0.id == winID }) {
+            items[idx].notifiedWon = true
+            items[idx].unread = true
+            items[idx].winnerRank = matched.rank
+            items[idx].winnerFloor = matched.floor
+            items[idx].createdAt = Date()
+        } else {
+            let winItem = LotteryNotificationItem(
+                id: winID,
+                kind: .won,
+                postID: info.postID,
+                postTitle: resolvedTitle,
+                prizeText: prize,
+                drawDate: info.drawDate,
+                luckyURL: info.url.absoluteString,
+                timeMs: info.timeMs,
+                count: info.count,
+                startFloor: info.startFloor,
+                removeDuplicates: info.removeDuplicates,
+                createdAt: Date(),
+                unread: true,
+                winnerRank: matched.rank,
+                winnerFloor: matched.floor,
+                notifiedDrawn: true,
+                notifiedWon: true
+            )
+            items.insert(winItem, at: 0)
+        }
+        if let pIdx = items.firstIndex(where: { $0.id == "part-\(info.postID)" }) {
+            items[pIdx].notifiedWon = true
+        }
+        trimAndSave()
+        NotificationCenter.default.post(name: .nsUnreadDidChange, object: nil)
+        let floorPart = matched.floor.map { " · \($0)楼" } ?? ""
+        NotifyService.pushIfAllowed(
+            muteKey: LotteryNotificationKind.won.muteKey,
+            title: "恭喜你中奖了！",
+            body: "\(prize)（第\(matched.rank)名\(floorPart)）"
+        )
+    }
+
+    /// 定期检查已到开奖时间但尚未核对结果的参与抽奖帖。
+    func checkDueLotteries(currentUser: NSUser?) async {
+        guard !isCheckingDue else { return }
+        isCheckingDue = true
+        defer { isCheckingDue = false }
+
+        let now = Date()
+        let due = items.filter {
+            $0.kind == .participated && !$0.notifiedWon && ($0.drawDate == nil || $0.drawDate! <= now)
+        }
+        for item in due.prefix(5) {
+            guard !Task.isCancelled, let info = item.asLotteryInfo else { continue }
+            if let winners = try? await LotteryRepository().winners(info: info) {
+                evaluateWinners(info: info, postTitle: item.postTitle, winners: winners, currentUser: currentUser)
+            }
+        }
+    }
+
+    /// 礼貌扫描新帖中是否包含开奖链接（限制单次并发与数量，避免触发站点风控）。
+    func scanRecentPosts(_ posts: [PostSummary]) async {
+        guard AppSettings.shared.notifyLottery, !isScanning else { return }
+        isScanning = true
+        defer { isScanning = false }
+
+        let keywords = ["抽奖", "开奖", "lucky", "福利", "免费送", "赠", "白嫖", "抽个", "抽一"]
+        let unseen = posts.filter { !scannedPostIDs.contains($0.id) }
+        guard !unseen.isEmpty else { return }
+
+        // 优先扫描标题含抽奖关键词的新帖，其次扫描少量最新未读帖以捕捉标题未写关键词的抽奖帖
+        let likely = unseen.filter { p in
+            let lower = p.title.lowercased()
+            return keywords.contains { lower.contains($0) }
+        }
+        let others = unseen.filter { p in
+            let lower = p.title.lowercased()
+            return !keywords.contains { lower.contains($0) }
+        }
+        let batch = Array((likely + others).prefix(6))
+        guard !batch.isEmpty else { return }
+
+        for p in batch {
+            guard !Task.isCancelled else { break }
+            scannedPostIDs.insert(p.id)
+            if let detail = try? await PostRepository().detail(id: p.id, page: 1),
+               let info = LotteryInfo(detail: detail, fallbackTitle: p.title) {
+                recordDiscovery(info: info, postTitle: detail.title.isEmpty ? p.title : detail.title)
+            }
+        }
+        saveScanned()
+    }
+
+    private func trimAndSave() {
+        if items.count > 200 {
+            items = Array(items.sorted { $0.createdAt > $1.createdAt }.prefix(200))
+        }
+        save()
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(items) {
+            UserDefaults.standard.set(data, forKey: storageKey)
+        }
+        saveScanned()
+    }
+
+    private func saveScanned() {
+        UserDefaults.standard.set(Array(scannedPostIDs.sorted().suffix(800)), forKey: scannedKey)
+    }
+
+    private func load() {
+        if let data = UserDefaults.standard.data(forKey: storageKey),
+           let decoded = try? JSONDecoder().decode([LotteryNotificationItem].self, from: data) {
+            items = decoded
+        }
+        if let ids = UserDefaults.standard.array(forKey: scannedKey) as? [Int] {
+            scannedPostIDs = Set(ids)
+        }
+    }
+}
+
+/// 消息列表二级页：抽奖通知 / 开奖通知 / 中奖通知
+struct LotteryNotificationListView: View {
+    let kind: LotteryNotificationKind
+    @ObservedObject private var store = LotteryNotifyStore.shared
+    @EnvironmentObject var settings: AppSettings
+    @EnvironmentObject var session: SessionStore
+    @State private var selectedPostID: Int?
+
+    private var rows: [LotteryNotificationItem] {
+        store.items(for: kind)
+    }
+
+    private var isMuted: Bool {
+        settings.isThreadMuted(kind.muteKey)
+    }
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(spacing: 0) {
+                ForEach(rows) { item in
+                    rowView(item)
+                    Divider().padding(.leading, 68)
+                }
+                if rows.isEmpty {
+                    VStack(spacing: 10) {
+                        Image(systemName: kind.icon)
+                            .font(.system(size: 32))
+                            .foregroundColor(.secondary.opacity(0.55))
+                        Text(emptyText)
+                            .font(settings.font(14))
+                            .foregroundColor(.secondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 64)
+                }
+            }
+        }
+        .refreshable {
+            await store.checkDueLotteries(currentUser: session.currentUser)
+        }
+        .appPageBackground()
+        .navigationTitle(kind.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .hidesBottomBar()
+        .glassBackButton()
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                HStack(spacing: 8) {
+                    if rows.contains(where: { $0.unread }) {
+                        Button("已读") {
+                            store.markAllRead(for: kind)
+                        }
+                        .font(settings.font(13, weight: .semibold))
+                    }
+                    Button {
+                        settings.toggleThreadMuted(kind.muteKey)
+                    } label: {
+                        Image(systemName: isMuted ? "bell.slash.fill" : "bell.fill")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundColor(isMuted ? .secondary : settings.accent)
+                    }
+                    .accessibilityLabel(isMuted ? "取消免打扰" : "消息免打扰")
+                }
+            }
+        }
+        .navigationDestination(item: $selectedPostID) { pid in
+            PostDetailView(
+                summary: PostSummary(
+                    id: pid, title: "", author: "", authorUID: nil,
+                    avatarURL: nil, level: nil, timeText: "", category: "",
+                    views: 0, comments: 0, countsKnown: false)
+            )
+        }
+        .task {
+            if kind == .participated {
+                await store.checkDueLotteries(currentUser: session.currentUser)
+            }
+        }
+    }
+
+    private var emptyText: String {
+        switch kind {
+        case .discovered:   return "暂无含有开奖链接的抽奖帖通知"
+        case .participated: return "参与抽奖帖回复后，开奖通知会显示在这里"
+        case .won:          return "暂未收到中奖通知，祝你好运"
+        }
+    }
+
+    private func rowView(_ item: LotteryNotificationItem) -> some View {
+        let iconColor: Color = kind == .won ? .orange : (kind == .participated ? .blue : .red)
+        return HStack(alignment: .top, spacing: 12) {
+            ZStack {
+                Circle()
+                    .fill(iconColor.opacity(0.14))
+                    .frame(width: 42, height: 42)
+                Image(systemName: kind.icon)
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundColor(iconColor)
+            }
+            .padding(.top, 2)
+
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    if item.unread {
+                        Circle()
+                            .fill(isMuted ? Color.secondary.opacity(0.5) : Color.red)
+                            .frame(width: 7, height: 7)
+                    }
+                    Text(item.postTitle)
+                        .font(settings.font(15, weight: item.unread ? .semibold : .regular))
+                        .foregroundColor(.primary)
+                        .lineLimit(2)
+                    Spacer(minLength: 4)
+                    Text(relativeTime(item.createdAt))
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                        .fixedSize()
+                }
+                Text(subtitle(for: item))
+                    .font(settings.font(13))
+                    .foregroundColor(kind == .won ? .orange : .secondary)
+                    .lineLimit(2)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            store.markRead(id: item.id)
+            selectedPostID = item.postID
+        }
+        .contextMenu {
+            Button(role: .destructive) {
+                store.remove(id: item.id)
+            } label: {
+                Label("删除通知", systemImage: "trash")
+            }
+        }
+    }
+
+    private func subtitle(for item: LotteryNotificationItem) -> String {
+        if kind == .won {
+            let rank = item.winnerRank.map { "第 \($0) 名" } ?? "已中奖"
+            let floor = item.winnerFloor.map { " · \($0) 楼" } ?? ""
+            return "恭喜中奖：\(item.prizeText)（\(rank)\(floor)）"
+        }
+        let drawText: String
+        if let date = item.drawDate {
+            let f = DateFormatter()
+            f.locale = Locale(identifier: "zh_CN")
+            f.dateFormat = "M月d日 HH:mm"
+            drawText = date <= Date() ? "已开奖" : "开奖时间 \(f.string(from: date))"
+        } else {
+            drawText = "含开奖链接"
+        }
+        return "奖品：\(item.prizeText) · \(drawText)"
+    }
+
+    private func relativeTime(_ date: Date) -> String {
+        let diff = Int(Date().timeIntervalSince(date))
+        if diff < 60 { return "刚刚" }
+        if diff < 3600 { return "\(diff / 60)分钟前" }
+        if diff < 86400 { return "\(diff / 3600)小时前" }
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "zh_CN")
+        f.dateFormat = "M/d"
+        return f.string(from: date)
     }
 }

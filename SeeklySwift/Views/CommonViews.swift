@@ -3013,19 +3013,22 @@ struct RichTextUIView: UIViewRepresentable {
                   let tv = gesture.view as? UITextView,
                   let attr = tv.attributedText, attr.length > 0 else { return }
             let pt = gesture.location(in: tv)
-            guard let pos = tv.closestPosition(to: pt),
-                  let range = tv.tokenizer.rangeEnclosingPosition(
-                      pos, with: .character,
-                      inDirection: UITextDirection(
-                          rawValue: UITextLayoutDirection.right.rawValue))
-                  ?? tv.tokenizer.rangeEnclosingPosition(
-                      pos, with: .character,
-                      inDirection: UITextDirection(
-                          rawValue: UITextLayoutDirection.left.rawValue))
-            else { return }
-            // 校验点击点确实落在字符边界内（带小容差），
-            // 点行尾/链接旁空白不误触发。
-            let glyphRect = tv.firstRect(for: range).insetBy(dx: -6, dy: -4)
+            // Use tight character range lookup at the exact tap point so
+            // wrapped/adjacent links (e.g. username next to comment link in
+            // system notifications) never cross-fire due to oversized hitboxes.
+            let candidateRange: UITextRange? = tv.characterRange(at: pt) ?? {
+                guard let pos = tv.closestPosition(to: pt) else { return nil }
+                return tv.tokenizer.rangeEnclosingPosition(
+                    pos, with: .character,
+                    inDirection: UITextDirection(
+                        rawValue: UITextLayoutDirection.right.rawValue))
+                    ?? tv.tokenizer.rangeEnclosingPosition(
+                        pos, with: .character,
+                        inDirection: UITextDirection(
+                            rawValue: UITextLayoutDirection.left.rawValue))
+            }()
+            guard let range = candidateRange else { return }
+            let glyphRect = tv.firstRect(for: range).insetBy(dx: -1.5, dy: -1.5)
             guard glyphRect.contains(pt) else { return }
             let offset = tv.offset(from: tv.beginningOfDocument, to: range.start)
             guard offset >= 0, offset < attr.length else { return }

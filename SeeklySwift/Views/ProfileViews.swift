@@ -2099,6 +2099,7 @@ struct NotifySettingsView: View {
             Section {
                 Toggle("收件箱提醒", isOn: $settings.notifyInbox)
                 Toggle("关键词提醒", isOn: $settings.notifyKeyword)
+                Toggle("抽奖与开奖提醒", isOn: $settings.notifyLottery)
                 if settings.notifyKeyword {
                     TextField("关键词，逗号分隔", text: $settings.keywordsText)
                 }
@@ -2115,6 +2116,7 @@ struct NotifySettingsView: View {
         .glassBackButton()
         .onChange(of: settings.notifyInbox) { _, v in if v { NotifyService.requestAuth(); NotifyService.scheduleBackground() } }
         .onChange(of: settings.notifyKeyword) { _, v in if v { NotifyService.requestAuth(); NotifyService.scheduleBackground() } }
+        .onChange(of: settings.notifyLottery) { _, v in if v { NotifyService.requestAuth(); NotifyService.scheduleBackground() } }
     }
 }
 
